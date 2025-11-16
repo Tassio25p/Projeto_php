@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>University Blog - Acesso</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2b8cee",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style type="text/tailwindcss">
+    @layer utilities {
+        /* Hide the radio buttons used for the tab-like functionality */
+        .tab-radio {
+            display: none;
+        }
+
+        /* Show content when the corresponding radio button is checked */
+        .tab-radio:checked + .tab-content {
+            display: block;
+        }
+
+        /* Hide content by default */
+        .tab-content {
+            display: none;
+        }
+    }
+  </style>
+</head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center bg-background-light group/design-root dark:bg-background-dark overflow-x-hidden p-4 sm:p-6 md:p-8">
+<div class="layout-container flex w-full max-w-lg flex-col items-center gap-6">
+<!-- Page Heading -->
+<div class="flex w-full flex-col items-center gap-2 text-center">
+<p class="text-4xl font-black leading-tight tracking-[-0.033em] text-[#111418] dark:text-white">University Blog</p>
+<p class="text-base font-normal leading-normal text-[#617589] dark:text-gray-400">Acesse sua conta ou crie uma nova para começar</p>
+</div>
+<!-- Main Card Container -->
+<div class="w-full rounded-xl bg-white shadow-[0_4px_12px_rgba(0,0,0,0.05)] dark:bg-background-dark dark:border dark:border-gray-700/50">
+<div class="p-4 @container sm:p-6">
+<div class="flex flex-col items-stretch justify-start">
+<!-- Segmented Buttons for Login/Register Toggle -->
+<div>
+<input checked="" class="tab-radio" id="tab-login" name="auth-tab" type="radio"/>
+<input class="tab-radio" id="tab-register" name="auth-tab" type="radio"/>
+<div class="flex h-12 items-center justify-center rounded-lg bg-[#f0f2f4] p-1.5 dark:bg-gray-800">
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-[#617589] transition-colors duration-200 ease-in-out has-[:checked]:bg-white has-[:checked]:text-[#111418] has-[:checked]:shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:text-gray-400 dark:has-[:checked]:bg-gray-700 dark:has-[:checked]:text-white" for="tab-login">
+<span class="truncate">Entrar</span>
+</label>
+<label class="flex h-full flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg px-2 text-sm font-medium leading-normal text-[#617589] transition-colors duration-200 ease-in-out has-[:checked]:bg-white has-[:checked]:text-[#111418] has-[:checked]:shadow-[0_1px_3px_rgba(0,0,0,0.1)] dark:text-gray-400 dark:has-[:checked]:bg-gray-700 dark:has-[:checked]:text-white" for="tab-register">
+<span class="truncate">Criar Conta</span>
+</label>
+</div>
+</div>
+<!-- Login Form -->
+<div class="tab-content pt-6" id="login-content">
+<form class="flex flex-col gap-4">
+<label class="flex flex-col">
+<p class="pb-2 text-sm font-medium leading-normal text-[#111418] dark:text-gray-300">Email</p>
+<input class="form-input flex h-12 min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-[#dbe0e6] bg-white p-[15px] text-base font-normal leading-normal text-[#111418] placeholder:text-[#617589] focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary" placeholder="seuemail@universidade.edu" type="email" value=""/>
+</label>
+<label class="flex flex-col">
+<p class="pb-2 text-sm font-medium leading-normal text-[#111418] dark:text-gray-300">Senha</p>
+<div class="flex w-full flex-1 items-stretch">
+<input class="form-input flex h-12 min-w-0 flex-1 resize-none overflow-hidden rounded-l-lg border border-r-0 border-[#dbe0e6] bg-white p-[15px] text-base font-normal leading-normal text-[#111418] placeholder:text-[#617589] focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary" placeholder="Digite sua senha" type="password" value=""/>
+<button class="flex items-center justify-center rounded-r-lg border border-l-0 border-[#dbe0e6] bg-white px-4 text-[#617589] hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility</span>
+</button>
+</div>
+</label>
+<div class="pt-2">
+<button class="flex h-12 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-bold text-white shadow-sm transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="submit">Entrar</button>
+</div>
+<div class="text-center">
+<a class="text-sm font-medium text-primary hover:underline" href="#">Esqueceu sua senha?</a>
+</div>
+</form>
+</div>
+<!-- Registration Form -->
+<div class="tab-content pt-6" id="register-content">
+<form class="flex flex-col gap-4">
+<label class="flex flex-col">
+<p class="pb-2 text-sm font-medium leading-normal text-[#111418] dark:text-gray-300">Nome</p>
+<input class="form-input flex h-12 min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-[#dbe0e6] bg-white p-[15px] text-base font-normal leading-normal text-[#111418] placeholder:text-[#617589] focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary" placeholder="Seu nome completo" type="text" value=""/>
+</label>
+<label class="flex flex-col">
+<p class="pb-2 text-sm font-medium leading-normal text-[#111418] dark:text-gray-300">Email</p>
+<input class="form-input flex h-12 min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-[#dbe0e6] bg-white p-[15px] text-base font-normal leading-normal text-[#111418] placeholder:text-[#617589] focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary" placeholder="seuemail@universidade.edu" type="email" value=""/>
+</label>
+<label class="flex flex-col">
+<p class="pb-2 text-sm font-medium leading-normal text-[#111418] dark:text-gray-300">Senha</p>
+<div class="flex w-full flex-1 items-stretch">
+<input class="form-input flex h-12 min-w-0 flex-1 resize-none overflow-hidden rounded-l-lg border border-r-0 border-[#dbe0e6] bg-white p-[15px] text-base font-normal leading-normal text-[#111418] placeholder:text-[#617589] focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary" placeholder="Crie uma senha forte" type="password" value=""/>
+<button class="flex items-center justify-center rounded-r-lg border border-l-0 border-[#dbe0e6] bg-white px-4 text-[#617589] hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility_off</span>
+</button>
+</div>
+</label>
+<label class="flex flex-col">
+<p class="pb-2 text-sm font-medium leading-normal text-[#111418] dark:text-gray-300">Confirmar Senha</p>
+<input class="form-input flex h-12 min-w-0 flex-1 resize-none overflow-hidden rounded-lg border border-[#dbe0e6] bg-white p-[15px] text-base font-normal leading-normal text-[#111418] placeholder:text-[#617589] focus:border-primary focus:outline-0 focus:ring-2 focus:ring-primary/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary" placeholder="Repita a senha" type="password" value=""/>
+</label>
+<!-- Error Message Example -->
+<p class="text-sm text-red-600 dark:text-red-500">As senhas não correspondem. Tente novamente.</p>
+<div class="pt-2">
+<button class="flex h-12 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-bold text-white shadow-sm transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="submit">Criar Conta</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Text -->
+<p class="text-center text-xs text-gray-500 dark:text-gray-400">© 2024 University Blog. Todos os direitos reservados.</p>
+</div>
+</div>
+</body></html>

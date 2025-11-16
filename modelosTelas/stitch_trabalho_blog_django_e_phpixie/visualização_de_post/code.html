@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Visualização do Post - Blog Universitário</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2b8cee",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "text-light": "#111418",
+              "text-dark": "#f0f2f4",
+              "subtext-light": "#617589",
+              "subtext-dark": "#a0b1c4",
+              "card-light": "#ffffff",
+              "card-dark": "#1a2736",
+              "border-light": "#e5e7eb",
+              "border-dark": "#374151"
+            },
+            fontFamily: {
+              "display": ["Lexend", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Lexend', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- Header Fixo -->
+<header class="sticky top-0 z-40 flex h-16 w-full items-center justify-between whitespace-nowrap border-b border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark px-4 md:px-8">
+<div class="flex items-center gap-4 text-text-light dark:text-text-dark">
+<div class="text-primary text-2xl">
+<span class="material-symbols-outlined !text-3xl">school</span>
+</div>
+<h2 class="hidden text-lg font-bold tracking-[-0.015em] sm:block">Blog Universitário</h2>
+</div>
+<div class="flex flex-1 justify-center px-4">
+<label class="relative flex w-full max-w-lg items-center">
+<div class="material-symbols-outlined pointer-events-none absolute left-3 text-subtext-light dark:text-subtext-dark">search</div>
+<input class="form-input h-10 w-full rounded-lg border-none bg-background-light dark:bg-background-dark py-2 pl-10 pr-4 text-sm text-text-light dark:text-text-dark placeholder:text-subtext-light dark:placeholder:text-subtext-dark focus:outline-none focus:ring-2 focus:ring-primary/50" placeholder="Pesquisar no blog..."/>
+</label>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Avatar do usuário" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVaYkcPZIMh0vevwkvavDyF8RpucWWqQcCO1oMaWFWwiaqPRTFk46F5SXtJRl0BDlnrEDruDU0yMPssW8KSqzh9PhnMr_E2RkMvnBe02Higv6FSm8uh497aDv3pmJl9tUse3L3_Q8AaApT8UQPGJc-KCt3c_g9IvHh1fo03iPNs4J8oJ2qMEkvjf_Y2768tOqEq0m6TV2A-3xc_FarcRG29vDoXfR9N4_JeSGioDTL7_NNaKt6xCE96Ixh6UrMhiGOATiIY_Z0iqU");'></div>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- Menu Lateral -->
+<aside class="hidden w-64 flex-col justify-between border-r border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark p-4 lg:flex">
+<div class="flex flex-col gap-4">
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 text-primary dark:bg-primary/20 dark:text-primary-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-sm font-medium">Início</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-subtext-light dark:text-subtext-dark hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<span class="material-symbols-outlined">category</span>
+<p class="text-sm font-medium">Categorias</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-subtext-light dark:text-subtext-dark hover:bg-background-light dark:hover:bg-background-dark" href="#">
+<span class="material-symbols-outlined">sell</span>
+<p class="text-sm font-medium">Tags</p>
+</a>
+</nav>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="truncate">Dashboard</span>
+</button>
+</aside>
+<!-- Conteúdo Principal -->
+<main class="w-full flex-1 p-4 md:p-6 lg:p-8">
+<div class="mx-auto max-w-4xl">
+<!-- Breadcrumbs -->
+<div class="mb-6 flex flex-wrap items-center gap-2 text-sm">
+<a class="text-subtext-light dark:text-subtext-dark hover:text-primary" href="#">Início</a>
+<span class="text-subtext-light dark:text-subtext-dark">/</span>
+<a class="text-subtext-light dark:text-subtext-dark hover:text-primary" href="#">Tecnologia</a>
+<span class="text-subtext-light dark:text-subtext-dark">/</span>
+<span class="text-text-light dark:text-text-dark font-medium">Explorando o Futuro da Inteligência Artificial</span>
+</div>
+<!-- Card do Post -->
+<article class="flex flex-col gap-6 rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark p-6 shadow-sm sm:p-8">
+<div class="flex flex-col gap-3">
+<h1 class="text-3xl font-bold tracking-tight text-text-light dark:text-text-dark md:text-4xl">Explorando o Futuro da Inteligência Artificial</h1>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-subtext-light dark:text-subtext-dark">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined !text-base">person</span>
+<span>Por João Silva</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined !text-base">calendar_month</span>
+<span>18 de Outubro de 2023</span>
+</div>
+</div>
+</div>
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-lg" data-alt="Imagem abstrata representando inteligência artificial com nós e conexões neurais." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPf3OHaVEBr3_h1IK-3-QbMBNFOPoUae6fo8wgxNRlMD3tae2gsbjFZkL9-oC8LSubvjsbf9MAJYjfhEQi7MeSof9XvhrR58juarqkYfYk6oaWatBmm83dhQYRlbSqn2j0APsIPkz8pny5DJbqH3H0VfhQZLtbEBfP8xrSaYfZ8qWrXTtB0QhF4D9jRUvZFlsqbcrJbybtfTMtyOCt_XFk2sex382xuxNdLZi73C2YWlI3Lg6oiRrdiN6CcVGJaQXbkr225y5vL-8");'></div>
+<div class="prose prose-lg max-w-none text-text-light dark:text-text-dark dark:prose-invert prose-p:leading-relaxed">
+<p>O corpo do post começa aqui, com um texto bem formatado para garantir a melhor experiência de leitura. O conteúdo pode incluir parágrafos, listas, citações e outros elementos textuais que enriquecem o artigo. O design prioriza a legibilidade, com um contraste adequado entre o texto e o fundo do card.</p>
+<p>A tipografia escolhida, uma fonte sans-serif moderna, contribui para uma leitura agradável em qualquer dispositivo. O layout responsivo assegura que o conteúdo se ajuste perfeitamente a telas de desktops, tablets e smartphones, mantendo a consistência visual e a usabilidade.</p>
+<blockquote>A inteligência artificial está remodelando nosso mundo a uma velocidade sem precedentes, abrindo portas para inovações que antes pertenciam apenas ao domínio da ficção científica.</blockquote>
+<p>À medida que avançamos, é crucial abordar as implicações éticas e sociais que acompanham esses avanços. A colaboração entre tecnólogos, formuladores de políticas e o público em geral será fundamental para garantir que o futuro da IA seja benéfico para toda a humanidade.</p>
+</div>
+<div class="border-t border-border-light dark:border-border-dark pt-6">
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-sm font-medium text-subtext-light dark:text-subtext-dark">Tags:</span>
+<div class="flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-primary/10 px-4 text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
+<p class="text-sm font-medium">IA</p>
+</div>
+<div class="flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-primary/10 px-4 text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
+<p class="text-sm font-medium">Tecnologia</p>
+</div>
+<div class="flex h-8 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-full bg-primary/10 px-4 text-primary transition-colors hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30">
+<p class="text-sm font-medium">Futuro</p>
+</div>
+</div>
+</div>
+</article>
+<!-- Card da Seção de Comentários -->
+<section class="mt-8 flex flex-col gap-6 rounded-xl border border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark p-6 shadow-sm sm:p-8">
+<h2 class="text-2xl font-bold text-text-light dark:text-text-dark">Comentários (3)</h2>
+<!-- Formulário de Novo Comentário -->
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0" data-alt="Avatar do usuário logado" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDek8XvCxDxjwcbHtTmslVXPFIPvOsrpNttcEfJbVn-6Ui3GBdL8B97arGzCj5DV4LF5KQ9wjpHMdVWx5NqaZ168nyipYMcB_g8jpSz1XOTt_Ih4KwflGAhj3_GbX-scG0ACSmsgRYaQexa6zNSpU9JlZRet6C4RzLVcP8v3slsx9RWWNf7zTzQJ1P7dCoSO6SaFpB-Oy2fHIQhLR8LUvdyItDeswFkOYt_KV5sTOL5ouiZ6uJ0coWqIoVPRbV6_uCWhPnKZMNBwBk");'></div>
+<div class="flex w-full flex-col gap-3">
+<textarea class="form-textarea w-full resize-none rounded-lg border-border-light bg-background-light dark:border-border-dark dark:bg-background-dark p-3 text-sm text-text-light dark:text-text-dark placeholder-subtext-light dark:placeholder-subtext-dark focus:border-primary focus:ring-primary/50" placeholder="Adicione um comentário..." rows="3"></textarea>
+<div class="flex justify-end">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors hover:bg-primary/90">
+<span class="truncate">Enviar</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mensagem para usuários deslogados (exemplo, comentar para exibir) -->
+<!-- 
+                    <div class="rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark p-4 text-center text-sm text-subtext-light dark:text-subtext-dark">
+                      <p><a href="#" class="font-semibold text-primary hover:underline">Faça login</a> para deixar um comentário.</p>
+                    </div>
+                    -->
+<!-- Lista de Comentários -->
+<div class="flex flex-col gap-6 border-t border-border-light dark:border-border-dark pt-6">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0" data-alt="Avatar do comentarista" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuASxWgKhuvnE8CgDdaHF5W5dTdOxzJ-EQraGB7n5BUfGD0BClVyXVZ38m-8LpbguCWBmLnORlmp4bCLC5Cr0gQMoIiXZ2Sy-Us2-APL2SCBIHBCjd7O-7hkYTbGdi7BEary4LRMtOpINJVmOvXL6UYzqLUkWono3ySsZe2GRYrRGRzxvJbSK6VKnmpibKZhl0gxSLUHGLppJ5uQDK1sAfg8zRRZVt2v1FmMKQ7Q-CjaEpo2nPH1XrSe6CCRoJc2IpOPwXVds1ePPLQ");'></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<p class="font-semibold text-text-light dark:text-text-dark">Carlos Pereira</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">há 2 dias</p>
+</div>
+<p class="text-sm leading-relaxed text-text-light dark:text-text-dark">Excelente artigo! A discussão sobre as implicações éticas é fundamental e muitas vezes esquecida.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0" data-alt="Avatar do comentarista" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC2VLqi9sua6jvtuFQw-Q-gsPZGm-2BzD5RfTB9nJ_4JNAjHH3NCOGwUFR7PZ-HWnAI2LY5Kioz7GjuU4mRxuouVDK59zNO_9qwZoWB6EeqtPGKHWXKu3rKiNrYO-_UIdeum_xDa9_Gbl1QcuhBfaIGhYJysZSA_Ce5xZUCGrzdGHUFLbgbSHu9O0AnC4rr79ez_wFssm9sY9ifLMLvp2F-k743jOk1ep0KIRZwFRHLi6RtLeYvi8Emp6AkKTMM7BeRYRL4OV6dP50");'></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<p class="font-semibold text-text-light dark:text-text-dark">Ana Souza</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">há 1 semana</p>
+</div>
+<p class="text-sm leading-relaxed text-text-light dark:text-text-dark">Gostei muito da citação. Resume perfeitamente o momento que estamos vivendo com a IA. Ansiando por mais posts sobre o tema.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0" data-alt="Avatar do comentarista" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADU0rqGtl8FSMBiVmFDqjMki8TWmA0AA0UbFWCRx1ggqgDZJm3NUygkMuVyySRbEuVPE5DGFb-K5GxiZ71xgHWk38F_8Ve7Pwl855aJbYaNZUEkHMExwLOBwVLcX1FJ48-m9pEODHaMovzQTdV7eMIkvnmdw_kignS2gH5KWnfObW2u8A_SSisLWxltMVrZLbt9Y7SOl0msEcvGe2p54XbZ3EnRpyVvus1LgP9R-agh6ZCLeUQ3sDVwa0tXYKZF-lDJ5mo51Wj4ec");'></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-baseline gap-2">
+<p class="font-semibold text-text-light dark:text-text-dark">Marcos Lima</p>
+<p class="text-xs text-subtext-light dark:text-subtext-dark">há 2 semanas</p>
+</div>
+<p class="text-sm leading-relaxed text-text-light dark:text-text-dark">Concordo plenamente. A colaboração é a chave para um futuro tecnológico sustentável e justo. Ótima leitura!</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+</body></html>

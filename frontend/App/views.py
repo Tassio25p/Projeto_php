@@ -25,20 +25,17 @@ def dashboard(request):
         except requests.exceptions.RequestException:
             messages.error(request, "Erro ao carregar seus posts da API.")
 
-    for p in posts:
-        created = str(p.get('created_at', ''))
-        p['created_date'] = created.split(' ')[0].split('T')[0]
     return render(request, 'dashboard.html', { 'posts': posts })
 
 API_URL_USERS = 'http://localhost/ProjetoXandao/backend/web/users'
 API_URL_POSTS = 'http://localhost/ProjetoXandao/backend/web/posts'
-API_URL_POST_TAGS = 'http://localhost/ProjetoXandao/backend/web/post_tags'
+API_URL_POST_TAGS = 'http://localhost/ProjetoXandao/backend/web/posttags'
 API_URL_COMMENTS = 'http://localhost/ProjetoXandao/backend/web/comments'
 API_URL_TAGS = 'http://localhost/ProjetoXandao/backend/web/tags'
 
 @login_required
 def index(request):
-    selected_tag = request.GET.get('tag')
+    selected_tag_id = request.GET.get('tag_id')
     tags = []
     try:
         t_resp = requests.get(API_URL_TAGS, timeout=5)
@@ -47,12 +44,28 @@ def index(request):
     except requests.exceptions.RequestException:
         pass
     try:
-        if selected_tag:
-            response = requests.get(f"{API_URL_POST_TAGS}/list_by_tag/{selected_tag}", timeout=5)
-        else:
+        posts = []
+        if selected_tag_id:
+            endpoints = [
+                (f"{API_URL_POST_TAGS}/{selected_tag_id}", None),
+                (API_URL_POST_TAGS, {'tag_id': selected_tag_id}),
+                ("http://localhost/ProjetoXandao/backend/web/post_tags/%s" % selected_tag_id, None),
+                ("http://localhost/ProjetoXandao/backend/web/post_tags", {'tag_id': selected_tag_id}),
+            ]
+            for url, params in endpoints:
+                try:
+                    r = requests.get(url, params=params, timeout=5)
+                    if r.ok:
+                        data = r.json()
+                        posts = data.get('posts', [])
+                        if posts:
+                            break
+                except requests.exceptions.RequestException:
+                    continue
+        if not posts:
             response = requests.get(API_URL_POSTS, timeout=5)
-        response.raise_for_status()
-        posts = response.json().get('posts', [])
+            response.raise_for_status()
+            posts = response.json().get('posts', [])
     except requests.exceptions.RequestException:
         posts = []
         messages.error(request, "Erro ao carregar posts da API.")
@@ -67,17 +80,7 @@ def index(request):
     for p in posts:
         uid = str(p.get('user_id'))
         p['user_name'] = user_name_map.get(uid, uid)
-        created = str(p.get('created_at', ''))
-        p['created_date'] = created.split(' ')[0].split('T')[0]
-        try:
-            pt = requests.get(f"{API_URL_POST_TAGS}/list_by_post/{p.get('id')}", timeout=5)
-            if pt.ok:
-                tag_list = pt.json().get('tags', [])
-                if tag_list:
-                    p['category'] = tag_list[0].get('name')
-        except requests.exceptions.RequestException:
-            pass
-    return render(request, 'Index.html', {'posts': posts, 'tags': tags, 'selected_tag': selected_tag})
+    return render(request, 'Index.html', {'posts': posts, 'tags': tags, 'selected_tag_id': selected_tag_id})
 
 from django.contrib.auth.models import User
 
@@ -152,6 +155,15 @@ def register_view(request):
 
 @login_required
 def create_post(request):
+    if request.method == 'GET':
+        tags = []
+        try:
+            resp = requests.get(API_URL_TAGS, timeout=5)
+            if resp.ok:
+                tags = resp.json().get('tags', [])
+        except requests.exceptions.RequestException:
+            pass
+        return render(request, "create_post.html", {'tags': tags})
     return render(request, "create_post.html")
 
 @login_required
@@ -331,8 +343,6 @@ def post_detail(request, post_id):
     if post:
         puid = str(post.get('user_id'))
         post['user_name'] = user_name_map.get(puid, puid)
-        created = str(post.get('created_at', ''))
-        post['created_date'] = created.split(' ')[0].split('T')[0]
 
     backend_id = request.session.get('backend_user_id')
     return render(request, 'post_detail.html', {'post': post, 'comments': comments, 'backend_user_id': backend_id})
@@ -357,11 +367,31 @@ def create_post(request):
         try:
             response = requests.post(API_URL_POSTS, data=data, timeout=5)
             response.raise_for_status()
+            post_obj = response.json().get('post', {})
+            tag_id = request.POST.get('tag_id')
+            if tag_id and post_obj.get('id'):
+                try:
+                    at = requests.post(API_URL_POST_TAGS, data={'post_id': post_obj['id'], 'tag_id': tag_id}, timeout=5)
+                    at.raise_for_status()
+                except requests.exceptions.RequestException:
+                    try:
+                        alt_url = 'http://localhost/ProjetoXandao/backend/web/post_tags'
+                        at2 = requests.post(alt_url, data={'post_id': post_obj['id'], 'tag_id': tag_id}, timeout=5)
+                        at2.raise_for_status()
+                    except requests.exceptions.RequestException:
+                        pass
             messages.success(request, "Post criado com sucesso!")
             return redirect('index')
         except requests.exceptions.RequestException:
             messages.error(request, "Erro ao criar post.")
-    return render(request, 'create_post.html')
+    tags = []
+    try:
+        resp = requests.get(API_URL_TAGS, timeout=5)
+        if resp.ok:
+            tags = resp.json().get('tags', [])
+    except requests.exceptions.RequestException:
+        pass
+    return render(request, 'create_post.html', {'tags': tags})
 
 
 # ATUALIZAR POST

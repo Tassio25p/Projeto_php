@@ -91,14 +91,16 @@
               </div>
 
 
-              <!-- CATEGORIA -->
+              <!-- TAG -->
               <div>
-                <label class="block text-sm font-medium mb-1">Categoria</label>
-                <select name="categoria"
+                <label class="block text-sm font-medium mb-1">Tag</label>
+                <select name="tag_id"
                   class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-background-light dark:bg-gray-800 text-gray-900 dark:text-white p-3">
-                  <option>Programação</option>
-                  <option>Web</option>
-                  <option>Carreira</option>
+                  {% for t in tags %}
+                    <option value="{{ t.id }}">{{ t.name }}</option>
+                  {% empty %}
+                    <option value="">Sem tags disponíveis</option>
+                  {% endfor %}
                 </select>
               </div>
 

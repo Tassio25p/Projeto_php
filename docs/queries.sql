@@ -55,4 +55,25 @@ CREATE TABLE public."comments" (
 ALTER TABLE public."comments" ADD CONSTRAINT comments_post_id_fkey FOREIGN KEY (post_id) REFERENCES public.posts(id) ON DELETE CASCADE;
 ALTER TABLE public."comments" ADD CONSTRAINT comments_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
+-- Melhora a busca de posts por autor e joins
+CREATE INDEX idx_posts_user_id ON public.posts (user_id);
+
+-- Acelera a listagem da home (ordenação por data)
+CREATE INDEX idx_posts_created_at ON public.posts (created_at DESC);
+
+-- Melhora a busca de posts por título
+CREATE INDEX idx_posts_titulo ON public.posts (titulo);
+
+-- Acelera o carregamento de comentários de um post específico
+-- Índice composto: filtra pelo post e já entrega ordenado por data
+CREATE INDEX idx_comments_post_created ON public."comments" (post_id, created_at);
+
+-- Melhora joins para mostrar "comentários deste usuário"
+CREATE INDEX idx_comments_user_id ON public."comments" (user_id);
+
+-- Acelera a busca de posts por tag (o lado reverso da relação N:N)
+CREATE INDEX idx_post_tags_tag_id ON public.post_tags (tag_id);
+
+-- Busca rápida de tags pelo nome
+CREATE INDEX idx_tags_name ON public.tags ("name");
 

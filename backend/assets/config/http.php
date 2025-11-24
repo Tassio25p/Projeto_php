@@ -3,7 +3,7 @@
 return array(
     'translator' => array(
         // When installed under a subfolder, set the basePath to that prefix
-        'basePath' => '/ProjetoXandao/backend/web/'
+        'basePath' => '/'
     ),
     'resolver' => array(
         'type' => 'group',

@@ -27,11 +27,11 @@ def dashboard(request):
 
     return render(request, 'dashboard.html', { 'posts': posts })
 
-API_URL_USERS = 'http://localhost/ProjetoXandao/backend/web/users'
-API_URL_POSTS = 'http://localhost/ProjetoXandao/backend/web/posts'
-API_URL_POST_TAGS = 'http://localhost/ProjetoXandao/backend/web/posttags'
-API_URL_COMMENTS = 'http://localhost/ProjetoXandao/backend/web/comments'
-API_URL_TAGS = 'http://localhost/ProjetoXandao/backend/web/tags'
+API_URL_USERS = 'http://localhost/Projetophp/backend/web/users'
+API_URL_POSTS = 'http://localhost/Projetophp/backend/web/posts'
+API_URL_POST_TAGS = 'http://localhost/Projetophp/backend/web/posttags'
+API_URL_COMMENTS = 'http://localhost/Projetophp/backend/web/comments'
+API_URL_TAGS = 'http://localhost/Projetophp/backend/web/tags'
 
 @login_required
 def index(request):
@@ -49,8 +49,8 @@ def index(request):
             endpoints = [
                 (f"{API_URL_POST_TAGS}/{selected_tag_id}", None),
                 (API_URL_POST_TAGS, {'tag_id': selected_tag_id}),
-                ("http://localhost/ProjetoXandao/backend/web/post_tags/%s" % selected_tag_id, None),
-                ("http://localhost/ProjetoXandao/backend/web/post_tags", {'tag_id': selected_tag_id}),
+                ("http://localhost/Projetophp/backend/web/post_tags/%s" % selected_tag_id, None),
+                ("http://localhost/Projetophp/backend/web/post_tags", {'tag_id': selected_tag_id}),
             ]
             for url, params in endpoints:
                 try:
